@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: SmartAttend Dashboards
+    orgId: 1
+    folder: SmartAttend AI
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

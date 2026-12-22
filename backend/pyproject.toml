@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartattend-backend"
+version = "0.1.0"
+description = "SmartAttend AI Multi-College Backend Service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic[email]>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.35,<2.1.0",
+    "alembic>=1.14.0",
+    "psycopg[binary]>=3.2.0",
+    "redis>=5.2.0",
+    "argon2-cffi>=23.1.0",
+    "PyJWT>=2.9.0",
+    "cryptography>=43.0.0",
+    "prometheus-client>=0.21.0",
+    "python-multipart>=0.0.12",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.5",
+    "xlrd>=2.0.1",
+    "opencv-python-headless>=4.10.0",
+    "onnxruntime>=1.20.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
